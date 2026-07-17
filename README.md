@@ -2,6 +2,11 @@
 
 Automacao E2E para o app [native-demo-app](https://github.com/webdriverio/native-demo-app) do WebdriverIO, usando WebdriverIO + Appium + Mocha + Chai + Allure Report, com Page Object Pattern e testes data-driven.
 
+
+[native-demo-app-automation.webm](https://github.com/user-attachments/assets/2499408b-3789-48ca-b948-1fc6be105574)
+
+
+
 ## Pre-requisitos
 
 - Node.js 18+ e npm
