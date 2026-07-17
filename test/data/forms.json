@@ -1,0 +1,18 @@
+{
+  "textInput": {
+    "valid": [
+      { "case": "texto simples", "value": "automacao qa" },
+      { "case": "texto com numeros e simbolos", "value": "QA_2026!" }
+    ]
+  },
+  "dropdown": {
+    "options": ["webdriver.io is awesome", "Appium is awesome", "This app is awesome"]
+  },
+  "buttonAlert": {
+    "active": {
+      "buttonText": "Active",
+      "expectedTitle": "This button is",
+      "expectedMessage": "This button is active"
+    }
+  }
+}

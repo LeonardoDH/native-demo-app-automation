@@ -1,0 +1,67 @@
+{
+  "login": {
+    "valid": {
+      "email": "teste.qa@gmail.com",
+      "password": "Teste@123"
+    },
+    "invalid": {
+      "case": "email com formato invalido",
+      "email": "usuarioemail.com",
+      "password": "Teste@123"
+    },
+    "emptyFields": {
+      "case": "email e senha vazios",
+      "email": "",
+      "password": ""
+    }
+  },
+  "signup": {
+    "valid": {
+      "email": "novo.usuario.qa@gmail.com",
+      "password": "Teste@123",
+      "repeatPassword": "Teste@123"
+    },
+    "invalidEmail": {
+      "case": "email sem dominio (sem @)",
+      "email": "emailinvalido.com",
+      "password": "Teste@123",
+      "repeatPassword": "Teste@123"
+    },
+    "invalidPasswordOrEmpty": {
+      "case": "senha e confirmacao vazias",
+      "email": "novo.usuario.qa@gmail.com",
+      "password": "",
+      "repeatPassword": ""
+    },
+    "invalidCombinations": [
+      {
+        "case": "email sem dominio apos @",
+        "email": "usuario@",
+        "password": "Teste@123",
+        "repeatPassword": "Teste@123",
+        "expectedError": "Please enter a valid email address"
+      },
+      {
+        "case": "email sem @",
+        "email": "usuarioemail.com",
+        "password": "Teste@123",
+        "repeatPassword": "Teste@123",
+        "expectedError": "Please enter a valid email address"
+      },
+      {
+        "case": "senha com menos de 8 caracteres",
+        "email": "novo.usuario.qa@gmail.com",
+        "password": "123321",
+        "repeatPassword": "123321",
+        "expectedError": "Please enter at least 8 characters"
+      },
+      {
+        "case": "senha vazia",
+        "email": "novo.usuario.qa@gmail.com",
+        "password": "",
+        "repeatPassword": "",
+        "expectedError": "Please enter at least 8 characters"
+      }
+    ]
+  }
+}
