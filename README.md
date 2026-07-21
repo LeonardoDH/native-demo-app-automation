@@ -39,7 +39,7 @@ npm run test:android
 Rodar um unico arquivo de spec:
 
 ```bash
-npx wdio run ./wdio.android.conf.js --spec ./test/specs/login.spec.js
+npx wdio run ./wdio.android.conf.js --spec ./test/features/login/specs/login.spec.js
 ```
 
 ## Executando no BrowserStack (opcional)
@@ -81,6 +81,10 @@ npm run report:open
 
 ## Estrutura de pastas
 
+Specs e Page Objects sao organizados por feature (nao por tipo de arquivo). Cada feature e
+autocontida e traz seu proprio `README.md`; para adicionar um cenario novo (ex.: forgot-password),
+basta criar a spec e o page object dentro da pasta da feature correspondente.
+
 ```
 wdio.shared.conf.js       # config base: specs, Mocha, reporters, hooks de screenshot/environment
 wdio.android.conf.js      # capabilities Android (UiAutomator2)
@@ -88,10 +92,15 @@ wdio.ios.conf.js          # capabilities iOS de referencia (XCUITest, requer mac
 wdio.browserstack.conf.js # capabilities BrowserStack (credenciais via env vars)
 apps/                     # onde entra o .apk/.app (nao versionado)
 test/
-  specs/                  # os 11 cenarios de teste
-  pageobjects/            # Page Objects: base, login, signup, forms, menu
-  data/                   # massa de dados data-driven (users.json, forms.json)
-  helpers/                # screenshot.helper.js, env.helper.js
+  features/
+    login/                # login.spec + signup.spec (mesmo formulario no app)
+    forms/                # forms.spec
+    navigation/            # navigation.spec (nav entre telas, permissoes)
+  support/
+    pageobjects/           # base.page.js (classe base compartilhada)
+    fixtures/              # factories.js (UserFactory/FormFactory p/ dados aleatorios/em lote)
+    helpers/               # screenshot.helper.js, env.helper.js
+  data/                    # massa de dados fixa/data-driven (users.json, forms.json)
 ```
 
 ## Cenarios de teste

@@ -1,12 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { attachFailureScreenshot } = require('./test/helpers/screenshot.helper');
+const { attachFailureScreenshot } = require('./test/support/helpers/screenshot.helper');
 
 exports.config = {
   runner: 'local',
 
-  specs: ['./test/specs/**/*.spec.js'],
+  specs: ['./test/features/**/specs/**/*.spec.js'],
   exclude: [],
 
   maxInstances: 1,

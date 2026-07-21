@@ -7,7 +7,7 @@
 //     -X POST "https://api-cloud.browserstack.com/app-automate/upload" \
 //     -F "file=@apps/android/wdio-native-demo-app.apk"
 const { config: sharedConfig } = require('./wdio.shared.conf');
-const { getEnv } = require('./test/helpers/env.helper');
+const { getEnv } = require('./test/support/helpers/env.helper');
 
 exports.config = {
   ...sharedConfig,

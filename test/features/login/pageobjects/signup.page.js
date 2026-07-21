@@ -2,7 +2,7 @@
 // email/senha, mesmo container de tela). Por isso os seletores de
 // email/password/erros nao sao redeclarados aqui: SignupPage delega para
 // a instancia de LoginPage, evitando seletores duplicados entre as duas pages.
-const BasePage = require('./base.page');
+const BasePage = require('../../../support/pageobjects/base.page');
 const loginPage = require('./login.page');
 
 class SignupPage extends BasePage {

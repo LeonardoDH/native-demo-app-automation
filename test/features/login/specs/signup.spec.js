@@ -1,6 +1,7 @@
 const { expect } = require('chai');
 const signupPage = require('../pageobjects/signup.page');
-const { signup: signupData } = require('../data/users.json');
+const { signup: signupData } = require('../../../data/users.json');
+const { UserFactory } = require('../../../support/fixtures/factories');
 
 describe('Cadastro (Sign up)', () => {
   beforeEach(async () => {
@@ -12,8 +13,7 @@ describe('Cadastro (Sign up)', () => {
     await signupPage.signup(email, password, repeatPassword);
 
     // Assim como no Login, o sucesso e sinalizado por um AlertDialog nativo.
-    await signupPage.alertTitle.waitForDisplayed({ timeout: 8000 });
-    expect(await signupPage.alertTitle.isDisplayed()).to.be.true;
+    await signupPage.expectAlertDisplayed();
 
     await signupPage.acceptAlert();
   });
@@ -32,6 +32,18 @@ describe('Cadastro (Sign up)', () => {
 
     await signupPage.invalidPasswordError.waitForDisplayed({ timeout: 5000 });
     expect(await signupPage.invalidPasswordError.isDisplayed()).to.be.true;
+  });
+
+  describe('Extra - cadastro com dados aleatorios via UserFactory', () => {
+    UserFactory.createBatch(3).forEach((user, index) => {
+      it(`deve cadastrar usuario aleatorio ${index + 1} (email unico gerado em runtime)`, async () => {
+        await signupPage.signup(user.email, user.password, user.password);
+
+        await signupPage.expectAlertDisplayed();
+
+        await signupPage.acceptAlert();
+      });
+    });
   });
 
   describe('Cenario 10 - validacao de erro em cadastro com multiplas combinacoes invalidas (data-driven)', () => {

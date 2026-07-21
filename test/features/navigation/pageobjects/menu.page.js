@@ -1,5 +1,5 @@
 const { execSync } = require('child_process');
-const BasePage = require('./base.page');
+const BasePage = require('../../../support/pageobjects/base.page');
 
 class MenuPage extends BasePage {
   get permissionsMenuItem() {
@@ -44,8 +44,14 @@ class MenuPage extends BasePage {
     try {
       execSync(`adb shell pm revoke ${packageName} android.permission.CAMERA`);
       execSync(`adb shell pm revoke ${packageName} android.permission.RECORD_AUDIO`);
-    } catch {
-      // adb indisponivel neste ambiente (ex.: execucao remota) - segue sem reset.
+    } catch (err) {
+      const isAdbMissing = err.code === 'ENOENT';
+      if (!isAdbMissing) {
+        // adb existe mas o comando falhou por outro motivo (device errado,
+        // pacote nao instalado, etc.) - nao deve ficar silencioso, senao o
+        // cenario de permissoes pode "passar" sem ter revogado nada de fato.
+        console.warn(`[menu.page] resetPermissions falhou de forma inesperada: ${err.message}`);
+      }
     }
   }
 
@@ -55,8 +61,12 @@ class MenuPage extends BasePage {
     try {
       await this.systemAllowButton.waitForDisplayed({ timeout });
       await this.systemAllowButton.click();
-    } catch {
-      // sem dialogo - permissao provavelmente ja estava concedida.
+    } catch (err) {
+      // Nao da pra distinguir com certeza "dialogo nao apareceu porque a
+      // permissao ja estava concedida" de uma falha real (ex.: elemento
+      // mudou de id). Loga para o caso ficar visivel no log/Allure em vez
+      // de desaparecer por completo; quem revisar a run decide se e ruido.
+      console.warn(`[menu.page] grantSystemPermission: dialogo nao tratado (${err.message})`);
     }
   }
 

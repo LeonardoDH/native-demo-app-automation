@@ -1,6 +1,6 @@
 const { expect } = require('chai');
-const loginPage = require('../pageobjects/login.page');
-const formsPage = require('../pageobjects/forms.page');
+const loginPage = require('../../login/pageobjects/login.page');
+const formsPage = require('../../forms/pageobjects/forms.page');
 const menuPage = require('../pageobjects/menu.page');
 
 describe('Navegacao entre telas', () => {

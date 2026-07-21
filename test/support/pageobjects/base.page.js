@@ -1,11 +1,12 @@
+const { expect } = require('chai');
+
 // Classe base: nunca instanciada diretamente nos specs, apenas estendida
 // pelas pages concretas (LoginPage, FormsPage, MenuPage, ...).
 class BasePage {
-  // Nav inferior do app. `~Login` e `~Drag` foram confirmados via Appium
-  // Inspector (content-desc); os demais seguem o mesmo padrao e ficam
-  // marcados como suposicao ate confirmacao.
+  // Nav inferior do app. Todos os content-desc confirmados via Appium
+  // Inspector e validados em execucao real no emulador (Cenario 7).
   get homeNav() {
-    return $('~Home'); // TODO: confirmar accessibility id no Inspector
+    return $('~Home');
   }
 
   get loginNav() {
@@ -13,11 +14,11 @@ class BasePage {
   }
 
   get formsNav() {
-    return $('~Forms'); // TODO: confirmar accessibility id no Inspector
+    return $('~Forms');
   }
 
   get menuNav() {
-    return $('~Menu'); // TODO: confirmar accessibility id no Inspector
+    return $('~Menu');
   }
 
   // Todas as telas observadas ate agora expoem um container com
@@ -64,6 +65,13 @@ class BasePage {
   async acceptAlert(timeout = 5000) {
     await this.alertOkButton.waitForDisplayed({ timeout });
     await this.alertOkButton.click();
+  }
+
+  // Centraliza o padrao repetido em Login/Sign up (e nos testes de factory):
+  // esperar o AlertDialog de sucesso e confirmar que ele foi exibido.
+  async expectAlertDisplayed(timeout = 8000) {
+    await this.alertTitle.waitForDisplayed({ timeout });
+    expect(await this.alertTitle.isDisplayed()).to.be.true;
   }
 }
 

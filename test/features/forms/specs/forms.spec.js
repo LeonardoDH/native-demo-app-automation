@@ -1,6 +1,7 @@
 const { expect } = require('chai');
 const formsPage = require('../pageobjects/forms.page');
-const formsData = require('../data/forms.json');
+const formsData = require('../../../data/forms.json');
+const { FormFactory } = require('../../../support/fixtures/factories');
 
 describe('Formularios (tela Forms)', () => {
   beforeEach(async () => {
@@ -15,13 +16,22 @@ describe('Formularios (tela Forms)', () => {
       });
     });
 
-    it('deve alternar o switch e selecionar uma opcao do dropdown', async () => {
-      await formsPage.toggleSwitch();
+    it('deve preencher o campo de texto com dado aleatorio via FormFactory', async () => {
+      const { name } = FormFactory.createFormWithRandomData();
+      await formsPage.fillTextInput(name);
+      expect(await formsPage.textInput.getText()).to.equal(name);
+    });
 
-      const option = formsData.dropdown.options[0];
-      await formsPage.selectDropdownOption(option);
+    formsData.dropdown.options.forEach((option) => {
+      it(`deve alternar o switch e selecionar a opcao "${option}" do dropdown`, async () => {
+        await formsPage.toggleSwitch();
+        expect(await formsPage.isSwitchOn()).to.be.true;
 
-      await formsPage.dropdownChevron.waitForDisplayed({ timeout: 5000 });
+        await formsPage.selectDropdownOption(option);
+        await formsPage.dropdownChevron.waitForDisplayed({ timeout: 5000 });
+
+        expect(await formsPage.dropdownWrapper.getText()).to.include(option);
+      });
     });
   });
 

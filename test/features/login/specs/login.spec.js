@@ -1,6 +1,6 @@
 const { expect } = require('chai');
 const loginPage = require('../pageobjects/login.page');
-const { login: loginData } = require('../data/users.json');
+const { login: loginData } = require('../../../data/users.json');
 
 describe('Login', () => {
   beforeEach(async () => {
@@ -11,8 +11,7 @@ describe('Login', () => {
     await loginPage.login(loginData.valid.email, loginData.valid.password);
 
     // O app nao tem backend real: sucesso e sinalizado por um AlertDialog nativo.
-    await loginPage.alertTitle.waitForDisplayed({ timeout: 8000 });
-    expect(await loginPage.alertTitle.isDisplayed()).to.be.true;
+    await loginPage.expectAlertDisplayed();
 
     await loginPage.acceptAlert();
   });

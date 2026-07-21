@@ -1,4 +1,4 @@
-const BasePage = require('./base.page');
+const BasePage = require('../../../support/pageobjects/base.page');
 
 class LoginPage extends BasePage {
   get loginTab() {
